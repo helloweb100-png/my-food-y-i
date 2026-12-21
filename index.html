@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>myFood&amp;i · Comida saludable a domicilio, planes semanales</title>
+<meta name="description" content="Planes semanales de comida saludable de lunes a viernes: elige desayuno, comida, cena o snack, menú nuevo cada semana y envío a domicilio incluido.">
+<meta name="theme-color" content="#1B2030">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="assets/logo-hoja.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="myFood&amp;i">
+<meta property="og:title" content="myFood&amp;i · Tu semana de comida saludable, ya resuelta">
+<meta property="og:description" content="Elige desayuno, comida, cena o snack. Menú nuevo cada semana y envío a domicilio incluido, de lunes a viernes.">
+<meta property="og:image" content="assets/img/012-whatsapp-image-20261221-022911.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,400;1,600&family=Outfit:wght@300;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<script>
+/* Estado inicial con JS: el cargador bloquea el scroll solo mientras está visible y siempre se libera. */
+document.documentElement.classList.add('js','loading');
+setTimeout(function(){document.documentElement.classList.remove('loading');},2600);
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "myFood&i",
+  "description": "Planes de comida saludable de lunes a viernes con menú nuevo cada semana, envío a domicilio incluido y recipientes reutilizables.",
+  "telephone": "+528118558530",
+  "servesCuisine": "Comida saludable",
+  "image": "assets/img/012-whatsapp-image-20261221-022911.jpg",
+  "logo": "assets/logo.png",
+  "sameAs": ["https://www.instagram.com/_myfoodandi/"],
+  "makesOffer": [
+    {"@type":"Offer","name":"Plan 1 tiempo","description":"Lunes a viernes, 5 platillos, envío incluido","price":"700","priceCurrency":"MXN"},
+    {"@type":"Offer","name":"Plan 2 tiempos","description":"Lunes a viernes, 10 platillos, envío incluido","price":"1250","priceCurrency":"MXN"},
+    {"@type":"Offer","name":"Plan 3 tiempos","description":"Lunes a viernes, 15 platillos, envío incluido","price":"1700","priceCurrency":"MXN"},
+    {"@type":"Offer","name":"Plan 4 tiempos","description":"Lunes a viernes, 20 platillos, envío incluido","price":"1950","priceCurrency":"MXN"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"¿Qué días recibo mi comida?","acceptedAnswer":{"@type":"Answer","text":"Los planes son de lunes a viernes." } },
+    {"@type":"Question","name":"¿Tiene costo el envío?","acceptedAnswer":{"@type":"Answer","text":"No, el envío está incluido en todos los planes." } },
+    {"@type":"Question","name":"¿El menú es siempre igual?","acceptedAnswer":{"@type":"Answer","text":"No, el menú cambia cada semana." } },
+    {"@type":"Question","name":"¿Puedo indicar restricciones o alergias?","acceptedAnswer":{"@type":"Answer","text":"Sí, al elegir tu plan nos cuentas tus restricciones o alergias." } },
+    {"@type":"Question","name":"¿En qué recipientes llega?","acceptedAnswer":{"@type":"Answer","text":"Recipientes reutilizables Rubbermaid, herméticos, de 887 ml y libres de BPA; en tu próxima entrega se intercambia el tupper." } },
+    {"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Tú escoges tu medio de pago al hacer tu pedido; lo coordinamos por WhatsApp." } },
+    {"@type":"Question","name":"¿A qué zonas llegan?","acceptedAnswer":{"@type":"Answer","text":"Todo el servicio es a domicilio. Mándanos tu dirección por WhatsApp y te confirmamos." } },
+    {"@type":"Question","name":"¿Cuál es el horario de atención?","acceptedAnswer":{"@type":"Answer","text":"De 8 a 5." } }
+  ]
+}
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="ck" d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.5A9 9 0 1 1 11.5 3a4 4 0 0 0 4.5 4.5 4 4 0 0 0 5 5z"/><path d="M8.5 9h.01M9 15h.01M14.5 14.5h.01M12 11.5h.01" stroke-width="2.6"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M7 5.5H5v15h14v-15h-2"/><path d="M9 13l2 2 4-4"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15.5h4"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></g></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.4-2.4A5.5 5.5 0 0 0 6.5 12"/><path d="M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.4 2.4A5.5 5.5 0 0 0 17.5 12"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.13 1.59 5.93L0 24l6.35-1.66a11.86 11.86 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.42-8.43zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1-3.67-.24-.38a9.88 9.88 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></symbol>
+  </defs>
+</svg>
+
+<!-- CARGADOR -->
+<div class="loader" role="status" aria-live="polite" aria-label="Cargando myFood&amp;i">
+  <div class="loader__box">
+    <div class="loader__ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#C4D600"/><stop offset=".55" stop-color="#FFC72C"/><stop offset="1" stop-color="#EC008C"/>
+          </linearGradient>
+        </defs>
+        <circle class="lr-dots" cx="100" cy="100" r="92" fill="none" stroke="rgba(232,235,245,.45)" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+        <circle class="lr-arc" cx="100" cy="100" r="80" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="300 203"/>
+      </svg>
+      <img class="loader__logo" src="assets/logo-hoja.png" alt="" width="150" height="150">
+    </div>
+    <p class="loader__pct" aria-hidden="true">0%</p>
+    <p class="loader__txt">Preparando tu semana…</p>
+    <div class="loader__bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+
+<div class="prog" aria-hidden="true"></div>
+<a class="skip" href="#principal">Saltar al contenido</a>
+
+<!-- CABECERA -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="#inicio" aria-label="myFood&amp;i, ir al inicio">
+      <img src="assets/logo.png" alt="Logo de myFood&amp;i" width="44" height="44">
+      <span>myFood<b>&amp;i</b></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a href="#menu">Menú</a>
+      <a href="#recipientes">Recipientes</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn btn--gold btn--sm hdr__cta" href="#planes" data-mag><span>Pedir ahora</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-mov"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu-mov" aria-hidden="true">
+  <nav class="menu__in" aria-label="Menú móvil">
+    <a href="#como-funciona" style="--i:0">Cómo funciona</a>
+    <a href="#planes" style="--i:1">Planes</a>
+    <a href="#menu" style="--i:2">Menú</a>
+    <a href="#recipientes" style="--i:3">Recipientes</a>
+    <a href="#entrega" style="--i:4">Entrega</a>
+    <a href="#faq" style="--i:5">Preguntas</a>
+    <a class="btn btn--gold menu__cta" href="#planes" style="--i:6"><span>Pedir ahora</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+</div>
+
+<main id="principal">
+
+<!-- HERO -->
+<section class="hero dark" id="inicio" aria-labelledby="h1">
+  <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="hero__spot" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="chip" data-in style="--i:0"><span class="dot"></span>Cocina saludable · Planes de lunes a viernes</p>
+      <h1 id="h1">
+        <span class="hw" data-in style="--i:1">Tu</span>
+        <span class="hw" data-in style="--i:2">semana</span>
+        <span class="hw" data-in style="--i:3">de</span>
+        <span class="hw" data-in style="--i:4">comida</span>
+        <span class="hw" data-in style="--i:5">saludable,</span>
+        <span class="hw" data-in style="--i:6">ya</span>
+        <span class="hw" data-in style="--i:7"><em class="grad hatchul">resuelta.</em></span>
+      </h1>
+      <p class="sub" data-in style="--i:8">
+        Elige tu <span class="rot" aria-label="desayuno, comida, cena o snack"><span class="rot__list" aria-hidden="true"><span>desayuno</span><span>comida</span><span>cena</span><span>snack</span><span>desayuno</span></span></span>
+        y olvídate de cocinar. Menú nuevo cada semana, envío a domicilio incluido.
+      </p>
+      <div class="cta-row" data-in style="--i:9">
+        <a class="btn btn--gold" href="#planes" data-mag><span>Quiero mi plan semanal</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#menu" data-mag><span>Ver el menú de ejemplo</span></a>
+      </div>
+      <ul class="garantias" data-in style="--i:10">
+        <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Envío incluido</li>
+        <li><svg aria-hidden="true"><use href="#i-calendar"/></svg>Menú que cambia cada semana</li>
+        <li><svg aria-hidden="true"><use href="#i-loop"/></svg>Recipientes reutilizables</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" aria-hidden="false">
+      <div class="orbitin">
+        <div class="wheel" role="img" aria-label="Rueda con la insignia de myFood&amp;i, los días de la semana y platillos saludables girando">
+          <div class="layer wheel__glow" style="--k:.4"></div>
+          <div class="layer" style="--k:.6">
+            <div class="wheel__sc"><!-- escala por scroll -->
+              <svg class="ringA" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="ringpath" d="M100 100 m-93 0 a93 93 0 1 1 186 0 a93 93 0 1 1 -186 0"/></defs>
+                <text><textPath href="#ringpath" textLength="580" lengthAdjust="spacing">LUNES · MARTES · MIÉRCOLES · JUEVES · VIERNES ·</textPath></text>
+              </svg>
+              <div class="ringB">
+                <i class="ringB__line"></i>
+                <span class="pill" style="--a:0deg;--c:var(--oro)"><span>Desayuno</span></span>
+                <span class="pill" style="--a:90deg;--c:var(--lima)"><span>Comida</span></span>
+                <span class="pill" style="--a:180deg;--c:#FF4FB4"><span>Cena</span></span>
+                <span class="pill" style="--a:270deg;--c:#fff"><span>Snack</span></span>
+              </div>
+              <div class="orbit">
+                <div class="orb" style="--a:45deg"><div class="cr"><img src="assets/img/009-whatsapp-image-20261221-022911.jpg" alt="Brochetas de pollo con quinoa y ejotes, platillo de myFood&amp;i" style="object-position:40% 45%" decoding="async"></div></div>
+                <div class="orb" style="--a:135deg"><div class="cr"><img src="assets/img/019-whatsapp-image-20261221-022912.jpg" alt="Pollo con salsa blanca de espinaca y verduras" style="object-position:50% 80%" decoding="async"></div></div>
+                <div class="orb" style="--a:225deg"><div class="cr"><img src="assets/img/023-whatsapp-image-20261221-022913.jpg" alt="Chiles poblanos rellenos con brócoli y espárragos" style="object-position:50% 40%" decoding="async"></div></div>
+                <div class="orb" style="--a:315deg"><div class="cr"><img src="assets/img/027-whatsapp-image-20261221-022913.jpg" alt="Omelette con kale, elote y jitomate cherry" style="object-position:50% 35%" decoding="async"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="layer wheel__center" style="--k:1">
+            <img class="wheel__logo" src="assets/logo.png" alt="Insignia de myFood&amp;i, cocina saludable" width="400" height="400">
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="scrollhint" href="#promesa" aria-label="Seguir bajando"><i></i></a>
+  </div>
+</section>
+
+<!-- CINTA -->
+<div class="ribbons" aria-hidden="true">
+  <div class="band band--a"><div class="band__track" data-marq><span>Menú nuevo cada semana</span><span>De lunes a viernes</span><span>Envío incluido</span><span>Desayuno, comida, cena o snack</span><span>Recipientes reutilizables</span><span>Cocina saludable</span></div></div>
+  <div class="band band--b"><div class="band__track band__track--rev" data-marq><span>Menú nuevo cada semana</span><span>De lunes a viernes</span><span>Envío incluido</span><span>Desayuno, comida, cena o snack</span><span>Recipientes reutilizables</span><span>Cocina saludable</span></div></div>
+</div>
+
+<!-- S2 PROMESA -->
+<section class="promise" id="promesa" aria-labelledby="t-promesa">
+  <div class="promise__stick">
+    <img class="pleaf pleaf--l" src="assets/logo-hoja.png" alt="" width="160" height="160" loading="lazy">
+    <img class="pleaf pleaf--r" src="assets/logo-hoja.png" alt="" width="160" height="160" loading="lazy">
+    <span class="pfloat pfloat--a">Sin súper</span>
+    <span class="pfloat pfloat--b">Sin improvisar</span>
+    <div class="wrap promise__in">
+      <h2 id="t-promesa" class="sr">Tu semana ya es suficiente</h2>
+      <p class="eyebrow"><i></i>Tu semana ya es suficiente</p>
+      <p class="promise__text" id="promise-text">Entre juntas, tráfico y pendientes, comer bien se queda al final de la lista. Nosotros <strong>cocinamos</strong>, <strong>empacamos</strong> y <strong>llevamos</strong> cada platillo hasta tu puerta, de lunes a viernes. Tú solo eliges tu plan y disfrutas.</p>
+      <a class="btn btn--navy" href="#planes" data-mag><span>Estoy listo para empezar</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- S3 COMO FUNCIONA -->
+<section class="steps" id="como-funciona" aria-labelledby="t-pasos">
+  <div class="steps__stick">
+    <div class="wrap steps__head">
+      <p class="eyebrow"><i></i>Cómo funciona</p>
+      <h2 id="t-pasos" class="rv">Pedir es tan fácil como <em>1, 2, 3, 4, 5</em></h2>
+      <p class="lead rv">Sin apps, sin registros. Todo por WhatsApp.</p>
+    </div>
+    <div class="steps__rail">
+      <div class="steps__track">
+        <svg class="vline" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4D600"/><stop offset=".6" stop-color="#FFC72C"/><stop offset="1" stop-color="#EC008C"/></linearGradient></defs><path class="vl-bg" d="M1 0V100"/><path class="vl-fg" d="M1 0V100" pathLength="1" stroke="url(#gv)"/></svg>
+        <svg class="hline" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4D600"/><stop offset=".6" stop-color="#FFC72C"/><stop offset="1" stop-color="#EC008C"/></linearGradient></defs><path class="hl-bg" d="M0 1H100"/><path class="hl-fg" d="M0 1H100" pathLength="1" stroke="url(#gh)"/></svg>
+        <img class="leafmark" src="assets/logo-hoja.png" alt="" width="34" height="34" loading="lazy">
+        <ol class="steps__list">
+          <li class="step">
+            <span class="step__num"><b>01</b></span>
+            <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><h3>Recibe el menú</h3><p>Te mandamos el menú y le das un vistazo.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num"><b>02</b></span>
+            <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><h3>Elige tu plan</h3><p>Dinos tu plan y tus restricciones o alergias.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num"><b>03</b></span>
+            <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><h3>Escoge tu medio de pago</h3><p>Tú decides cómo pagar.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num"><b>04</b></span>
+            <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h3>Indícanos tu dirección</h3><p>Coordinamos la entrega contigo.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num"><b>05</b></span>
+            <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-bowl"/></svg><h3>Disfruta de myFood&amp;i</h3><p>Abre, calienta y a comer.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="wrap steps__foot">
+      <div class="steps__meter" aria-hidden="true"><span class="steps__lbl">Paso <b id="step-n">1</b>/5</span><i><u></u></i></div>
+      <a class="btn btn--navy rv" data-wa data-msg="Hola myFood&i, quiero recibir el menú de la semana." href="#contacto" data-mag><span>Quiero mi menú de la semana</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- S4 PLANES -->
+<section class="plans dark" id="planes" aria-labelledby="t-planes">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--l"><i></i>Planes semanales</p>
+    <h2 id="t-planes" class="rv">Cuatro planes. Una semana sin <em class="grad">pensar</em>.</h2>
+    <p class="lead lead--l rv">Elige desde desayuno, comida, cena o snack. Todos incluyen lunes a viernes y envío a domicilio.</p>
+  </div>
+
+  <div class="wrap wrap--plans">
+    <div class="plans__grid rv" id="plans-grid">
+      <article class="plan" data-n="1" data-price="700" data-dishes="5">
+        <h3>Plan 1 tiempo</h3>
+        <p class="plan__price"><span class="num" data-count="700">$700</span><small>MXN · precio semanal</small></p>
+        <ul class="plan__list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lunes a viernes</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>5 platillos</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Envío incluido</li>
+        </ul>
+        <div class="dots" aria-hidden="true" data-rows="1"></div>
+        <a class="btn btn--gold btn--block" data-wa data-plan="1" href="#contacto"><span>Quiero el Plan 1 tiempo</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan" data-n="2" data-price="1250" data-dishes="10">
+        <h3>Plan 2 tiempos</h3>
+        <p class="plan__price"><span class="num" data-count="1250">$1,250</span><small>MXN · precio semanal</small></p>
+        <ul class="plan__list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lunes a viernes</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>10 platillos</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Envío incluido</li>
+        </ul>
+        <div class="dots" aria-hidden="true" data-rows="2"></div>
+        <a class="btn btn--gold btn--block" data-wa data-plan="2" href="#contacto"><span>Quiero el Plan 2 tiempos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan plan--star" data-n="3" data-price="1700" data-dishes="15">
+        <span class="plan__tag">Equilibrio perfecto</span>
+        <h3>Plan 3 tiempos</h3>
+        <p class="plan__price"><span class="num" data-count="1700">$1,700</span><small>MXN · precio semanal</small></p>
+        <ul class="plan__list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lunes a viernes</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>15 platillos</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Envío incluido</li>
+        </ul>
+        <div class="dots" aria-hidden="true" data-rows="3"></div>
+        <a class="btn btn--gold btn--block" data-wa data-plan="3" href="#contacto"><span>Quiero el Plan 3 tiempos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan" data-n="4" data-price="1950" data-dishes="20">
+        <h3>Plan 4 tiempos</h3>
+        <p class="plan__price"><span class="num" data-count="1950">$1,950</span><small>MXN · precio semanal</small></p>
+        <ul class="plan__list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lunes a viernes</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>20 platillos</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Envío incluido</li>
+        </ul>
+        <div class="dots" aria-hidden="true" data-rows="4"></div>
+        <a class="btn btn--gold btn--block" data-wa data-plan="4" href="#contacto"><span>Quiero el Plan 4 tiempos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="saving rv" id="saving">
+      <h3>Más tiempos, mejor precio por platillo</h3>
+      <ul>
+        <li><span class="saving__l">Plan 1 tiempo</span><span class="bar"><i style="--w:1"></i></span><b>$140</b></li>
+        <li><span class="saving__l">Plan 2 tiempos</span><span class="bar"><i style="--w:.893"></i></span><b>$125</b></li>
+        <li><span class="saving__l">Plan 3 tiempos</span><span class="bar"><i style="--w:.807"></i></span><b>$113</b></li>
+        <li><span class="saving__l">Plan 4 tiempos</span><span class="bar"><i style="--w:.696"></i></span><b>$97.50</b></li>
+      </ul>
+      <p class="saving__note">Cálculo sobre el precio semanal de cada plan.</p>
+    </div>
+
+    <div class="times rv">
+      <p>¿Qué tiempos te interesan? Toca y lo anotamos en tu mensaje:</p>
+      <div class="times__chips" role="group" aria-label="Tiempos de comida de interés">
+        <button type="button" class="tchip" aria-pressed="false" data-t="Desayuno"><svg aria-hidden="true"><use href="#i-sun"/></svg>Desayuno</button>
+        <button type="button" class="tchip" aria-pressed="false" data-t="Comida"><svg aria-hidden="true"><use href="#i-plate"/></svg>Comida</button>
+        <button type="button" class="tchip" aria-pressed="false" data-t="Cena"><svg aria-hidden="true"><use href="#i-moon"/></svg>Cena</button>
+        <button type="button" class="tchip" aria-pressed="false" data-t="Snack"><svg aria-hidden="true"><use href="#i-cookie"/></svg>Snack</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 MENU -->
+<section class="menus" id="menu" aria-labelledby="t-menu">
+  <div class="wrap">
+    <div class="menus__head">
+      <div>
+        <p class="eyebrow"><i></i>Menú de ejemplo</p>
+        <h2 id="t-menu" class="rv">Así se ve una semana en tu <em>mesa</em></h2>
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="sealpath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text><textPath href="#sealpath" textLength="480" lengthAdjust="spacing">MENÚ DE EJEMPLO · CAMBIA CADA SEMANA ·</textPath></text></svg>
+        <img src="assets/logo-hoja.png" alt="" width="64" height="64" loading="lazy">
+      </div>
+    </div>
+
+    <div class="tabs rv" role="tablist" aria-label="Día de la semana" id="tabs">
+      <i class="tabs__ind" aria-hidden="true"></i>
+      <button type="button" role="tab" class="tab on" aria-selected="true" data-d="lun" aria-label="Lunes"><span>LUN</span><i class="tabbar"></i></button>
+      <button type="button" role="tab" class="tab" aria-selected="false" data-d="mar" aria-label="Martes"><span>MAR</span><i class="tabbar"></i></button>
+      <button type="button" role="tab" class="tab" aria-selected="false" data-d="mie" aria-label="Miércoles"><span>MIÉ</span><i class="tabbar"></i></button>
+      <button type="button" role="tab" class="tab" aria-selected="false" data-d="jue" aria-label="Jueves"><span>JUE</span><i class="tabbar"></i></button>
+      <button type="button" role="tab" class="tab" aria-selected="false" data-d="vie" aria-label="Viernes"><span>VIE</span><i class="tabbar"></i></button>
+    </div>
+
+    <div class="dishes rv" id="dishes" role="tabpanel" aria-live="polite">
+      <article class="dish dish--des" style="--n:0"><div class="dish__top"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Desayuno</span></div><h3>Empalmes de res</h3><p>Tortilla delgadita, guiso de res, frijoles, queso, salsa y ensalada.</p></article>
+      <article class="dish dish--com" style="--n:1"><div class="dish__top"><svg aria-hidden="true"><use href="#i-plate"/></svg><span>Comida</span></div><h3>Pollo pasilla</h3><p>Pollo en salsa pasilla, papas, brócoli y calabaza.</p></article>
+      <article class="dish dish--cen" style="--n:2"><div class="dish__top"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>Cena</span></div><h3>Lasaña de res</h3><p>Pasta integral, molida de res, queso, ejotes, zanahoria y salsa verde.</p></article>
+      <article class="dish dish--snk" style="--n:3"><div class="dish__top"><svg aria-hidden="true"><use href="#i-cookie"/></svg><span>Snack</span></div><h3>Panqué de naranja</h3><p>Harina de avena, naranja, nuez, chocolate.</p></article>
+    </div>
+
+    <div class="center rv">
+      <a class="btn btn--navy" data-wa data-msg="Hola myFood&i, quiero probar el menú de esta semana." href="#contacto" data-mag><span>Quiero probar el menú de esta semana</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- S6 ZOOM -->
+<section class="zoom" id="galeria" aria-labelledby="t-zoom">
+  <div class="zoom__stick">
+    <div class="zoom__words" aria-hidden="true"><span class="zw zw--l">COCINA</span><span class="zw zw--r">SALUDABLE</span></div>
+    <div class="zoom__media">
+      <img src="assets/img/012-whatsapp-image-20261221-022911.jpg" alt="Charolas de platillos saludables de myFood&amp;i vistas desde arriba, listas para entrega" style="object-position:50% 45%" loading="lazy" decoding="async">
+    </div>
+    <div class="zoom__veil" aria-hidden="true"></div>
+    <div class="wrap zoom__text">
+      <p class="eyebrow eyebrow--l"><i></i>Hecho cada semana</p>
+      <h2 id="t-zoom">Cocinado fresco. <em class="grad">Empacado con cuidado.</em></h2>
+      <p class="lead lead--l">De nuestra cocina a tu puerta, sin atajos.</p>
+      <a class="btn btn--gold" data-wa data-msg="Hola myFood&i, quiero esto en mi mesa. ¿Me ayudan a elegir mi plan?" href="#contacto" data-mag><span>Quiero esto en mi mesa</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- S7 CARRILES -->
+<section class="lanes" id="platillos" aria-labelledby="t-lanes">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>Galería</p>
+    <h2 id="t-lanes" class="rv">Platillos reales de nuestra <em>cocina</em></h2>
+    <p class="lead rv">Fotos tomadas en nuestro día a día.</p>
+  </div>
+  <div class="lanes__box">
+    <div class="lane" data-dir="1">
+      <div class="lane__track" data-marq style="--dur:60s">
+        <button type="button" class="ph" data-src="assets/img/010-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/010-whatsapp-image-20261221-022911.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/011-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/011-whatsapp-image-20261221-022911.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/013-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/013-whatsapp-image-20261221-022911.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/015-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/015-whatsapp-image-20261221-022911.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/016-whatsapp-image-20261221-022912.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/016-whatsapp-image-20261221-022912.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/021-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/021-whatsapp-image-20261221-022913.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div class="lane" data-dir="-1">
+      <div class="lane__track lane__track--rev" data-marq style="--dur:75s">
+        <button type="button" class="ph" data-src="assets/img/022-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/022-whatsapp-image-20261221-022913.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/023-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/023-whatsapp-image-20261221-022913.jpg" alt="Chiles poblanos rellenos con brócoli, espárragos y arroz" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/024-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/024-whatsapp-image-20261221-022913.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/026-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/026-whatsapp-image-20261221-022913.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/028-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/028-whatsapp-image-20261221-022913.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/029-whatsapp-image-20261221-022914.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/029-whatsapp-image-20261221-022914.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div class="lane" data-dir="1">
+      <div class="lane__track" data-marq style="--dur:90s">
+        <button type="button" class="ph" data-src="assets/img/030-whatsapp-image-20261221-022914.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/030-whatsapp-image-20261221-022914.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/009-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/009-whatsapp-image-20261221-022911.jpg" alt="Brochetas de pollo con quinoa y ejotes" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/019-whatsapp-image-20261221-022912.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/019-whatsapp-image-20261221-022912.jpg" alt="Pollo con salsa blanca de espinaca, coliflor y verduras" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/027-whatsapp-image-20261221-022913.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/027-whatsapp-image-20261221-022913.jpg" alt="Omelette con queso, kale, elote y jitomate cherry" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/012-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/012-whatsapp-image-20261221-022911.jpg" alt="Charolas de platillos saludables de myFood&amp;i vistas desde arriba" loading="lazy" decoding="async"></button>
+        <button type="button" class="ph" data-src="assets/img/010-whatsapp-image-20261221-022911.jpg" aria-label="Ampliar foto de platillo"><img src="assets/img/010-whatsapp-image-20261221-022911.jpg" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap center">
+    <a class="btn btn--navy" data-wa data-msg="Hola myFood&i, ¿me comparten más fotos de sus platillos?" href="#contacto" data-mag><span>Quiero ver más, escríbeme</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+  <button type="button" class="lb__x" aria-label="Cerrar">✕</button>
+  <button type="button" class="lb__n lb__n--p" aria-label="Foto anterior">‹</button>
+  <img id="lb-img" src="" alt="Platillos saludables de myFood&amp;i en sus recipientes, listos para entrega">
+  <button type="button" class="lb__n lb__n--n" aria-label="Foto siguiente">›</button>
+</dialog>
+
+<!-- S8 RECIPIENTES -->
+<section class="recip dark" id="recipientes" aria-labelledby="t-recip">
+  <div class="wrap recip__grid">
+    <div class="recip__copy">
+      <p class="eyebrow eyebrow--l"><i></i>Recipientes</p>
+      <h2 id="t-recip" class="rv">Tu comida llega en recipientes <em class="grad">reutilizables</em></h2>
+      <p class="lead lead--l rv">Usamos recipientes marca Rubbermaid. En tu próxima entrega hacemos el intercambio de tupper.</p>
+      <ul class="checks rv">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Herméticos</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capacidad de 887 ml</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Libre de BPA</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Aptos para microondas, congelador y lavavajillas</li>
+      </ul>
+      <p class="tip rv"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span><b>Tip:</b> si vas a recalentar en microondas, pásalo a tu vajilla favorita.</span></p>
+      <a class="btn btn--gold rv" data-wa data-msg="Hola myFood&i, quiero pedir mi primera semana." href="#contacto" data-mag><span>Clic aquí para pedir mi primera semana</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="recip__vis">
+      <div class="tilt" id="tilt">
+        <div class="tilt__card">
+          <img class="tilt__back" src="assets/img/019-whatsapp-image-20261221-022912.jpg" alt="Pollo con salsa blanca y verduras en recipiente reutilizable" style="object-position:50% 50%" loading="lazy" decoding="async">
+          <img class="tilt__front" src="assets/img/009-whatsapp-image-20261221-022911.jpg" alt="Brochetas de pollo con quinoa en recipiente hermético" style="object-position:40% 40%" loading="lazy" decoding="async">
+          <span class="tag tag--oro">887 ml</span>
+          <span class="tag tag--lima">Libre de BPA</span>
+        </div>
+      </div>
+      <svg class="cyc" viewBox="0 0 360 320" role="img" aria-label="Ciclo: te entregamos, disfrutas, intercambiamos tu tupper">
+        <g class="cyc__rot">
+          <circle cx="180" cy="160" r="95" fill="none" stroke="rgba(232,235,245,.35)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+          <polygon points="0,-7 13,0 0,7" fill="#FFC72C" transform="translate(262.3 112.5) rotate(60)"/>
+          <polygon points="0,-7 13,0 0,7" fill="#C4D600" transform="translate(180 255) rotate(180)"/>
+          <polygon points="0,-7 13,0 0,7" fill="#FF4FB4" transform="translate(97.7 112.5) rotate(300)"/>
+        </g>
+        <g font-family="Outfit, sans-serif" font-weight="600" font-size="13" fill="#E8EBF5" text-anchor="middle">
+          <circle cx="180" cy="65" r="17" fill="#FFC72C"/><text x="180" y="70" fill="#1B2030" font-weight="800">1</text>
+          <text x="180" y="36">Te entregamos</text>
+          <circle cx="262" cy="207" r="17" fill="#C4D600"/><text x="262" y="212" fill="#1B2030" font-weight="800">2</text>
+          <text x="262" y="244">Disfrutas</text>
+          <circle cx="98" cy="207" r="17" fill="#FF4FB4"/><text x="98" y="212" fill="#1B2030" font-weight="800">3</text>
+          <text x="98" y="244">Intercambiamos</text><text x="98" y="261">tu tupper</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- S9 PEDIR POR WHATSAPP -->
+<section class="order" id="pedir" aria-labelledby="t-pedir">
+  <div class="wrap order__grid">
+    <div class="order__copy">
+      <p class="eyebrow"><i></i>Pedido por WhatsApp</p>
+      <h2 id="t-pedir" class="rv">Pedir es tan fácil como mandar un <em>WhatsApp</em></h2>
+      <p class="lead rv">Elige tu plan, cuéntanos tus restricciones o alergias y dinos a dónde llevarlo.</p>
+      <ul class="points rv">
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Respondemos de 8 a 5</li>
+        <li><svg aria-hidden="true"><use href="#i-leaf"/></svg>Sin registros ni apps</li>
+        <li><svg aria-hidden="true"><use href="#i-card"/></svg>Pago a tu elección</li>
+      </ul>
+      <a class="btn btn--navy rv" data-wa data-msg="Hola myFood&i, quiero hacer mi pedido." href="#contacto" data-mag><span>Abrir mi chat de pedido</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="phonewrap">
+      <div class="phone" id="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__bar"><img src="assets/logo.png" alt="" width="34" height="34"><div><b>myFood&amp;i</b><small>en línea</small></div></div>
+        <div class="chat" id="chat" aria-label="Ejemplo ilustrativo de conversación por WhatsApp">
+          <p class="msg msg--u">Hola, quiero el Plan 3 tiempos</p>
+          <p class="msg msg--b">¡Hola! Te comparto el menú de la semana 🍃</p>
+          <p class="msg msg--u">Tengo una alergia, ¿la consideran?</p>
+          <p class="msg msg--b">Claro, dinos cuál y la tomamos en cuenta al armar tu plan</p>
+          <p class="msg msg--u">Mi dirección es…</p>
+          <p class="msg msg--b">¡Listo! Coordinamos tu entrega</p>
+          <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
+        </div>
+        <p class="phone__foot">Ejemplo ilustrativo de conversación</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S10 ENTREGA -->
+<section class="deliv dark" id="entrega" aria-labelledby="t-entrega">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--l"><i></i>Dark kitchen</p>
+    <h2 id="t-entrega" class="rv">Sin local. Sin filas. <em class="grad">Directo a tu puerta</em>.</h2>
+    <p class="lead lead--l rv">Somos una dark kitchen: una cocina pensada solo para preparar y enviar. Todo el servicio es a domicilio y el envío va incluido en todos los planes.</p>
+  </div>
+  <div class="wrap">
+    <div class="route rv" role="img" aria-label="Ilustración de una ruta que va de nuestra cocina a tu puerta">
+      <!-- Escritorio -->
+      <svg class="route__svg route__svg--d" viewBox="0 0 1200 420" aria-hidden="true">
+        <g fill="none" stroke="rgba(232,235,245,.08)" stroke-width="1.5"><circle cx="150" cy="300" r="90"/><circle cx="150" cy="300" r="170"/><circle cx="150" cy="300" r="250"/><circle cx="1050" cy="140" r="90"/><circle cx="1050" cy="140" r="170"/><circle cx="1050" cy="140" r="250"/></g>
+        <path id="rd" class="rpath" d="M150 300 C 420 40, 700 430, 1050 140" fill="none"/>
+        <g class="radar"><circle class="wave" cx="150" cy="300" r="44"/><circle class="wave w2" cx="150" cy="300" r="44"/><circle class="wave" cx="1050" cy="140" r="44"/><circle class="wave w2" cx="1050" cy="140" r="44"/></g>
+        <circle cx="150" cy="300" r="44" fill="#2E3445" stroke="#C4D600" stroke-width="3"/>
+        <image href="assets/logo-hoja.png" x="116" y="266" width="68" height="68"/>
+        <circle cx="1050" cy="140" r="44" fill="#2E3445" stroke="#FFC72C" stroke-width="3"/>
+        <path d="M1028 144l22-20 22 20v22h-14v-14h-16v14h-14z" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linejoin="round"/>
+        <circle r="9" fill="#FFC72C"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#rd"/></animateMotion></circle>
+        <g font-family="Outfit, sans-serif" font-weight="600" font-size="20" fill="#E8EBF5" text-anchor="middle"><text x="150" y="380">Nuestra cocina</text><text x="1050" y="220">Tu puerta</text></g>
+      </svg>
+      <!-- Móvil -->
+      <svg class="route__svg route__svg--m" viewBox="0 0 390 520" aria-hidden="true">
+        <g fill="none" stroke="rgba(232,235,245,.08)" stroke-width="1.5"><circle cx="195" cy="80" r="60"/><circle cx="195" cy="80" r="120"/><circle cx="195" cy="440" r="60"/><circle cx="195" cy="440" r="120"/></g>
+        <path id="rm" class="rpath" d="M195 85 C 20 190, 370 330, 195 440" fill="none"/>
+        <g class="radar"><circle class="wave" cx="195" cy="80" r="38"/><circle class="wave w2" cx="195" cy="80" r="38"/><circle class="wave" cx="195" cy="440" r="38"/><circle class="wave w2" cx="195" cy="440" r="38"/></g>
+        <circle cx="195" cy="80" r="38" fill="#2E3445" stroke="#C4D600" stroke-width="3"/>
+        <image href="assets/logo-hoja.png" x="165" y="50" width="60" height="60"/>
+        <circle cx="195" cy="440" r="38" fill="#2E3445" stroke="#FFC72C" stroke-width="3"/>
+        <path d="M176 444l19-17 19 17v19h-12v-12h-14v12h-12z" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linejoin="round"/>
+        <circle r="8" fill="#FFC72C"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#rm"/></animateMotion></circle>
+        <g font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#E8EBF5" text-anchor="middle"><text x="195" y="145">Nuestra cocina</text><text x="195" y="506">Tu puerta</text></g>
+      </svg>
+    </div>
+
+    <div class="trio rv">
+      <div class="trio__c"><svg aria-hidden="true"><use href="#i-truck"/></svg><h3>Envío incluido</h3><p>En todos los planes, de lunes a viernes.</p></div>
+      <div class="trio__c"><svg aria-hidden="true"><use href="#i-clock"/></svg><h3>Atención de 8 a 5</h3><p>Escríbenos por WhatsApp.</p></div>
+      <div class="trio__c"><svg aria-hidden="true"><use href="#i-loop"/></svg><h3>Intercambio de tupper</h3><p>En tu siguiente entrega.</p></div>
+    </div>
+    <div class="center rv">
+      <a class="btn btn--gold" data-wa data-msg="Hola myFood&i, ¿entregan en mi zona? Mi dirección es: " href="#contacto" data-mag><span>Quiero saber si llegan a mi zona</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- S11 FAQ -->
+<section class="faq" id="faq" aria-labelledby="t-faq">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="eyebrow"><i></i>Preguntas frecuentes</p>
+      <h2 id="t-faq" class="rv">Lo que casi todos <em>preguntan</em></h2>
+      <p class="lead rv">Respuestas cortas y claras antes de pedir.</p>
+      <a class="btn btn--navy rv" data-wa data-msg="Hola myFood&i, tengo una duda." href="#contacto" data-mag><span>¿Otra duda? Escríbenos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="faq__list rv">
+      <details><summary><span>¿Qué días recibo mi comida?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>Los planes son de lunes a viernes.</p></div></div></details>
+      <details><summary><span>¿Tiene costo el envío?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>No, el envío está incluido en todos los planes.</p></div></div></details>
+      <details><summary><span>¿El menú es siempre igual?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>No, el menú cambia cada semana.</p></div></div></details>
+      <details><summary><span>¿Puedo indicar restricciones o alergias?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>Sí, al elegir tu plan nos cuentas tus restricciones o alergias.</p></div></div></details>
+      <details><summary><span>¿En qué recipientes llega?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>Recipientes reutilizables Rubbermaid, herméticos, de 887 ml, libres de BPA; en tu próxima entrega se intercambia el tupper.</p></div></div></details>
+      <details><summary><span>¿Cómo pago?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>Tú escoges tu medio de pago al hacer tu pedido; lo coordinamos por WhatsApp.</p></div></div></details>
+      <details><summary><span>¿A qué zonas llegan?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>Todo el servicio es a domicilio. Mándanos tu dirección por WhatsApp y te confirmamos.</p></div></div></details>
+      <details><summary><span>¿Cuál es el horario de atención?</span><i aria-hidden="true"></i></summary><div class="ans"><div><p>De 8 a 5.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- S12 CIERRE -->
+<section class="close dark" id="contacto" aria-labelledby="t-close">
+  <div class="close__bg" aria-hidden="true"><img src="assets/logo-hoja.png" alt="" width="600" height="600" loading="lazy"></div>
+  <canvas class="close__canvas" aria-hidden="true"></canvas>
+  <div class="wrap close__grid">
+    <div class="close__form">
+      <p class="eyebrow eyebrow--l"><i></i>Tu pedido</p>
+      <h2 id="t-close" class="rv">Tu próxima semana empieza con un <em class="grad">mensaje</em></h2>
+      <p class="lead lead--l rv">Cuéntanos tu plan, tus restricciones y a dónde llevamos tu comida. Nosotros hacemos el resto.</p>
+
+      <form class="form rv" id="form" novalidate>
+        <div class="f">
+          <input id="f-nombre" name="nombre" type="text" placeholder=" " autocomplete="name" required>
+          <label for="f-nombre">Nombre</label>
+          <small class="err" aria-live="polite"></small>
+        </div>
+        <div class="f f--sel">
+          <select id="f-plan" name="plan">
+            <option>Plan 1 tiempo — $700</option>
+            <option>Plan 2 tiempos — $1,250</option>
+            <option selected>Plan 3 tiempos — $1,700</option>
+            <option>Plan 4 tiempos — $1,950</option>
+            <option>Aún no lo sé, ayúdenme a elegir</option>
+          </select>
+          <label for="f-plan">Plan</label>
+        </div>
+        <fieldset class="f-chips">
+          <legend>Tiempos que quiero</legend>
+          <label class="fchip"><input type="checkbox" name="t" value="Desayuno"><span>Desayuno</span></label>
+          <label class="fchip"><input type="checkbox" name="t" value="Comida"><span>Comida</span></label>
+          <label class="fchip"><input type="checkbox" name="t" value="Cena"><span>Cena</span></label>
+          <label class="fchip"><input type="checkbox" name="t" value="Snack"><span>Snack</span></label>
+        </fieldset>
+        <div class="f">
+          <textarea id="f-alergias" name="alergias" rows="2" placeholder=" "></textarea>
+          <label for="f-alergias">Restricciones o alergias</label>
+        </div>
+        <div class="f">
+          <input id="f-dir" name="direccion" type="text" placeholder=" " autocomplete="street-address">
+          <label for="f-dir">Dirección de entrega</label>
+        </div>
+        <button class="btn btn--gold btn--block" type="submit" id="f-send"><span>Enviar mi pedido por WhatsApp</span><svg aria-hidden="true"><use href="#i-wa"/></svg><i class="spin" aria-hidden="true"></i></button>
+        <p class="form__note">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+      </form>
+    </div>
+
+    <aside class="close__side" aria-label="Datos de contacto">
+      <div class="polas" aria-hidden="true">
+        <figure class="pola pola--1"><img src="assets/img/027-whatsapp-image-20261221-022913.jpg" alt="" style="object-position:50% 35%" loading="lazy" decoding="async"></figure>
+        <figure class="pola pola--2"><img src="assets/img/009-whatsapp-image-20261221-022911.jpg" alt="" style="object-position:40% 45%" loading="lazy" decoding="async"></figure>
+        <figure class="pola pola--3"><img src="assets/img/023-whatsapp-image-20261221-022913.jpg" alt="" style="object-position:50% 40%" loading="lazy" decoding="async"></figure>
+      </div>
+      <ul class="contact">
+        <li><svg aria-hidden="true"><use href="#i-wa"/></svg><a data-wa data-msg="Hola myFood&i, quiero información de los planes semanales." href="#contacto">WhatsApp 811 855 8530</a></li>
+        <li><svg aria-hidden="true"><use href="#i-ig"/></svg><a href="https://www.instagram.com/_myfoodandi/" target="_blank" rel="noopener">Instagram @_myfoodandi</a></li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Atención de 8 a 5</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- S13 PIE -->
+<footer class="foot dark" id="pie">
+  <div class="wrap">
+    <div class="foot__word" id="foot-word" aria-hidden="true"><span class="fw__o">myFood&amp;i</span><span class="fw__f">myFood&amp;i</span></div>
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="assets/logo.png" alt="Logo de myFood&amp;i" width="72" height="72" loading="lazy">
+        <p>Cocina saludable · Planes semanales a domicilio</p>
+      </div>
+      <nav aria-label="Pie de página" class="foot__nav">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#planes">Planes</a>
+        <a href="#menu">Menú</a>
+        <a href="#recipientes">Recipientes</a>
+        <a href="#entrega">Entrega</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <div class="foot__info">
+        <a href="https://www.instagram.com/_myfoodandi/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram @_myfoodandi</a>
+        <span>Facebook: myfood&amp;i</span>
+        <span>Atención de 8 a 5</span>
+      </div>
+      <button type="button" class="totop" id="totop" aria-label="Volver arriba">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(232,235,245,.2)" stroke-width="3"/><circle class="totop__r" cx="28" cy="28" r="25" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1" transform="rotate(-90 28 28)"/></svg>
+        <svg class="totop__a" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+    <p class="foot__copy">© 2026 myFood&amp;i. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a class="wafloat" id="wafloat" data-wa data-msg="Hola myFood&i, quiero información de los planes semanales." href="#contacto" aria-label="Escribir por WhatsApp a myFood&amp;i" target="_blank" rel="noopener">
+  <span class="wafloat__bubble">¿Armamos tu plan?</span>
+  <span class="wafloat__btn"><i></i><i></i><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+</a>
+
+</body>
+</html>
