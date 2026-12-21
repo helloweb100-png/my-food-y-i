@@ -36,6 +36,7 @@ setTimeout(function(){document.documentElement.classList.remove('loading');},260
   "name": "myFood&i",
   "description": "Planes de comida saludable de lunes a viernes con menú nuevo cada semana, envío a domicilio incluido y recipientes reutilizables.",
   "telephone": "+528118558530",
+  "contactPoint": {"@type":"ContactPoint","telephone":"+528182560077","contactType":"customer service","availableLanguage":"es"},
   "servesCuisine": "Comida saludable",
   "image": "assets/img/012-whatsapp-image-20261221-022911.jpg",
   "logo": "assets/logo.png",
@@ -91,6 +92,7 @@ setTimeout(function(){document.documentElement.classList.remove('loading');},260
     <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.4-2.4A5.5 5.5 0 0 0 6.5 12"/><path d="M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.4 2.4A5.5 5.5 0 0 0 17.5 12"/></g></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></g></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.13 1.59 5.93L0 24l6.35-1.66a11.86 11.86 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.42-8.43zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1-3.67-.24-.38a9.88 9.88 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></symbol>
   </defs>
 </svg>
@@ -173,6 +175,7 @@ setTimeout(function(){document.documentElement.classList.remove('loading');},260
         Elige tu <span class="rot" aria-label="desayuno, comida, cena o snack"><span class="rot__list" aria-hidden="true"><span>desayuno</span><span>comida</span><span>cena</span><span>snack</span><span>desayuno</span></span></span>
         y olvídate de cocinar. Menú nuevo cada semana, envío a domicilio incluido.
       </p>
+      <p class="lema" data-in style="--i:9">Más que un sano hábito, un estilo de vida.</p>
       <div class="cta-row" data-in style="--i:9">
         <a class="btn btn--gold" href="#planes" data-mag><span>Quiero mi plan semanal</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost" href="#menu" data-mag><span>Ver el menú de ejemplo</span></a>
@@ -363,6 +366,30 @@ setTimeout(function(){document.documentElement.classList.remove('loading');},260
         <button type="button" class="tchip" aria-pressed="false" data-t="Cena"><svg aria-hidden="true"><use href="#i-moon"/></svg>Cena</button>
         <button type="button" class="tchip" aria-pressed="false" data-t="Snack"><svg aria-hidden="true"><use href="#i-cookie"/></svg>Snack</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4b NUESTRA COCINA (dieta y eventos) -->
+<section class="diet" id="nuestra-cocina" aria-labelledby="t-diet">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>Nuestra cocina</p>
+    <h2 id="t-diet" class="rv">Comida saludable que se adapta a <em>tu dieta</em></h2>
+    <p class="lead rv">Cocinamos con ingredientes saludables y nos adaptamos a lo que tú necesitas.</p>
+
+    <div class="diet__grid rv">
+      <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg><h3>Tipo de dieta</h3><p>Nuestra dieta es baja en índice glicémico, pero manejamos todo tipo de dietas: Keto, mediterránea, vegetariana, etc.</p></div>
+      <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-cookie"/></svg><h3>Lo que evitamos</h3><p>Evitamos productos ultraprocesados, harinas y cereales refinados, así como azúcares.</p></div>
+      <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-bowl"/></svg><h3>Lo que usamos</h3><p>Utilizamos vegetales, legumbres y carbohidratos integrales, grasas saludables.</p></div>
+      <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-plate"/></svg><h3>Sin contar calorías</h3><p>No contamos calorías, nos basamos en los macronutrientes.</p></div>
+      <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><h3>Tu nutriólogo</h3><p>Podemos ajustarnos a la dieta de tu nutriólogo.</p></div>
+      <div class="step__card"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><h3>Costo de tu dieta</h3><p>El costo es de una dieta normal, pero podemos hacer ajustes con costo extra si requieres una dieta aún más baja en carbohidratos o bien alta en proteína si estás haciendo ejercicio.</p></div>
+    </div>
+
+    <div class="diet__event rv">
+      <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+      <div><h3>También hacemos eventos</h3><p>Manejamos eventos para fiestas, bautizos, cumpleaños, etc.</p></div>
+      <a class="btn btn--gold" data-wa data-msg="Hola myFood&i, quiero información para un evento." href="#contacto" data-mag><span>Quiero información para mi evento</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -671,6 +698,7 @@ setTimeout(function(){document.documentElement.classList.remove('loading');},260
       </div>
       <ul class="contact">
         <li><svg aria-hidden="true"><use href="#i-wa"/></svg><a data-wa data-msg="Hola myFood&i, quiero información de los planes semanales." href="#contacto">WhatsApp 811 855 8530</a></li>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+528182560077">Atención a clientes: 81 8256 0077</a></li>
         <li><svg aria-hidden="true"><use href="#i-ig"/></svg><a href="https://www.instagram.com/_myfoodandi/" target="_blank" rel="noopener">Instagram @_myfoodandi</a></li>
         <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Atención de 8 a 5</span></li>
       </ul>
@@ -699,6 +727,7 @@ setTimeout(function(){document.documentElement.classList.remove('loading');},260
       </nav>
       <div class="foot__info">
         <a href="https://www.instagram.com/_myfoodandi/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram @_myfoodandi</a>
+        <a href="tel:+528182560077"><svg aria-hidden="true"><use href="#i-phone"/></svg>Atención a clientes: 81 8256 0077</a>
         <span>Facebook: myfood&amp;i</span>
         <span>Atención de 8 a 5</span>
       </div>

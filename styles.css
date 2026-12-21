@@ -137,6 +137,7 @@ body.menu-open .hdr{transform:none}
 .hatchul::after{content:"";position:absolute;left:0;right:.1em;bottom:-.06em;height:.16em;background:repeating-linear-gradient(135deg,var(--oro) 0 3px,transparent 3px 8px);transform-origin:left;animation:ul 5s ease-in-out infinite;-webkit-text-fill-color:initial}
 @keyframes ul{0%{transform:scaleX(0);opacity:1}40%,75%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .sub{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:34ch;color:var(--blanco);opacity:.92}
+.lema{font-family:var(--f-s);font-style:italic;font-weight:600;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25;max-width:30ch;color:var(--lima)}
 .rot{display:inline-block;vertical-align:bottom;height:1.3em;overflow:clip;color:var(--oro);font-family:var(--f-t);font-weight:700;line-height:1.3}
 .rot__list{display:block;transition:transform .6s var(--ease)}
 .rot__list span{display:block;height:1.3em}
@@ -275,6 +276,15 @@ body.menu-open .hdr{transform:none}
 .tchip[aria-pressed="true"]{background:var(--oro);color:var(--navy-deep);border-color:var(--oro)}
 .tchip.blink{animation:blink .5s}
 @keyframes blink{40%{transform:scale(1.12)}}
+
+/* ---------- Nuestra cocina (dieta y eventos) ---------- */
+.diet{background:var(--hoja);padding:var(--sec) 0}
+.diet .lead{margin-bottom:clamp(2rem,5vw,3rem)}
+.diet__grid{display:grid;gap:1rem}
+.diet__event{margin-top:1rem;display:grid;gap:1rem;justify-items:start;padding:1.6rem;border-radius:28px;background:var(--navy);color:#fff;box-shadow:0 20px 40px -26px rgba(46,52,69,.6)}
+.diet__event .ic{width:2.2rem;height:2.2rem;color:var(--oro)}
+.diet__event h3{margin-bottom:.3rem}
+.diet__event p{opacity:.85}
 
 /* ---------- Menú ---------- */
 .menus{background:var(--crema);padding:var(--sec) 0;overflow:clip}
@@ -533,6 +543,8 @@ html.no-wa [data-wa],html.no-wa .wafloat,html.no-wa .form,html.no-wa .form__note
   .garantias{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
   .order__grid,.recip__grid{grid-template-columns:1fr 1fr}
   .trio{grid-template-columns:repeat(3,1fr)}
+  .diet__grid{grid-template-columns:repeat(2,1fr)}
+  .diet__event{grid-template-columns:auto 1fr auto;align-items:center;gap:1.5rem;padding:1.8rem 2rem}
   .route__svg--m{display:none}
   .route__svg--d{display:block}
   .foot__grid{grid-template-columns:1.2fr 1.2fr 1fr auto;align-items:start}
@@ -607,6 +619,7 @@ html.no-wa [data-wa],html.no-wa .wafloat,html.no-wa .form,html.no-wa .form__note
   .saving li b{text-align:right}
   .saving{padding:2rem 2.2rem}
 
+  .diet__grid{grid-template-columns:repeat(3,1fr)}
   .dishes{grid-template-columns:repeat(2,1fr)}
   .zoom__text h2{font-size:clamp(3rem,5.4vw,5rem)}
   .lane{height:300px}
