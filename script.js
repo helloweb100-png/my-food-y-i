@@ -7,7 +7,7 @@
 (() => {
 'use strict';
 
-const WHATSAPP = "8118558530";
+const WHATSAPP = "8182560077";
 
 const D = document, root = D.documentElement;
 root.classList.add('js');
