@@ -417,6 +417,7 @@ body.menu-open .hdr{transform:none}
 .js .typing{display:none}
 .js .typing.on{display:flex}
 .phone__foot{text-align:center;font-size:.68rem;padding:.4rem;background:#ECE5DD;color:var(--gris)}
+@media (max-width:767px){.phone__foot{font-size:.8rem;padding:.5rem .4rem}}
 
 /* ---------- Entrega ---------- */
 .deliv{padding:var(--sec) 0;overflow:clip}
